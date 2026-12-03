@@ -283,9 +283,8 @@ footer p{max-width:80ch}
   <div class="wrap band">
     <h1>You don't have to carry this alone</h1>
     <p>If you are in danger right now, call your local emergency number. If things feel heavy, these people are there to listen.</p>
-    <p class="note"><b>Draft.</b> Every number below is marked <span class="tag verify">To verify</span> and will be checked on each organisation's official website before launch.</p>
     <table class="stack">
-      <thead><tr><th>Country</th><th>Who</th><th>Contact</th><th>Status</th></tr></thead>
+      <thead><tr><th>Country</th><th>Who</th><th>Contact</th><th>Hours</th></tr></thead>
       <tbody id="lines"></tbody>
     </table>
     <h2 style="margin-top:48px">Finding a specialist</h2>
@@ -375,15 +374,19 @@ document.getElementById('scenes').innerHTML=scenes.map((s,i)=>`<article class="s
 
 /* hotlines: all TO VERIFY */
 const lines=[
- ['United States','NEDA (directs to Crisis Text Line)','Text 741741 · call 988'],
- ['United States','ANAD','1-888-375-7767'],
- ['United Kingdom','Beat','0808 801 0677'],
- ['Ireland','Bodywhys','01 210 7906'],
- ['Canada','NEDIC','1-866-633-4220'],
- ['Australia','Butterfly Foundation','1800 33 4673'],
- ['New Zealand','EDANZ','0800 2 33269'],
- ['Other countries','Find A Helpline','findahelpline.com']];
-document.getElementById('lines').innerHTML=lines.map(l=>`<tr><td data-l="Country">${l[0]}</td><td data-l="Who">${l[1]}</td><td class="num" data-l="Contact">${l[2]}</td><td data-l="Status"><span class="tag verify">To verify</span></td></tr>`).join('');
+ ['United States','National Alliance for Eating Disorders','https://www.allianceforeatingdisorders.com/helpline-acquisition/',['(866) 662-1235'],'Mon–Fri, 9 am–7 pm ET'],
+ ['United States','ANAD','https://anad.org/eating-disorder-helpline/',['1-888-375-7767'],'Mon–Fri, 9 am–9 pm CT'],
+ ['United States','Crisis Text Line','https://www.crisistextline.org/text-us/',['Text HOME to 741741'],'24/7'],
+ ['United Kingdom','Beat','https://www.beateatingdisorders.org.uk/support-services/helplines',['England 0808 801 0677','Scotland 0808 801 0432','Wales 0808 801 0433','N. Ireland 0808 801 0434'],'Mon–Fri, 3 pm–8 pm'],
+ ['United Kingdom','Crisis Text Line','https://www.crisistextline.org/text-us/',['Text 85258'],'24/7'],
+ ['Ireland','Bodywhys','https://www.bodywhys.ie/contact/',['01 210 7906','alex@bodywhys.ie'],'See their website'],
+ ['Ireland','Crisis Text Line','https://www.crisistextline.org/text-us/',['Text 50808'],'24/7'],
+ ['Canada','NEDIC','https://nedic.ca/',['1-866-633-4220','Toronto 416-340-4156'],'Phone Mon–Thu 10 am–6 pm, Fri 10 am–5 pm ET. Live chat daily'],
+ ['Canada','Crisis Text Line','https://www.crisistextline.org/text-us/',['Text 686868'],'24/7'],
+ ['Australia','Butterfly Foundation','https://butterfly.org.au/get-support/helpline/',['1800 33 4673 (1800 ED HOPE)'],'Every day, 8 am–midnight AEST/AEDT'],
+ ['New Zealand','EDANZ (for families and carers)','https://www.ed.org.nz/getting-help/',['0800 2 33269','info@ed.org.nz'],'Leave a message, they call back'],
+ ['Other countries','Find A Helpline','https://findahelpline.com/',['findahelpline.com'],'Free helplines in 175+ countries']];
+document.getElementById('lines').innerHTML=lines.map(l=>`<tr><td data-l="Country">${l[0]}</td><td data-l="Who"><a href="${l[2]}" rel="noopener">${l[1]}</a></td><td class="num" data-l="Contact">${l[3].join('<br>')}</td><td data-l="Hours">${l[4]}</td></tr>`).join('');
 }
 </script>
 <script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
