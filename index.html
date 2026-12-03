@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Feed your wolves</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#F6EFE4">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="Wolf counter">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a calm friend at a kitchen table, evening. Permission, never instruction.
+   IDEA: a warm quiet kitchen at dusk; the site behaves like a handwritten note left by the bowl.
+   PICTURE: the gray she-wolf wrapped in a plaid blanket, a steaming bowl, a window at sunset.
+   COLOUR and TYPE: warm paper, brown ink, amber (her eyes), muted blue (her bowl). Lora + Nunito, 18px body.
+   LAYOUT: one thought per screen, lots of air, a calm support button always in the header. */
+:root{color-scheme:light dark;
+--bg:light-dark(#F6EFE4,#1E1814);--ink:light-dark(#3B2F28,#F1E6D8);--soft:light-dark(#6B5A4E,#C9B8A6);
+--amber:light-dark(#A9741F,#E0AE5C);--amberbg:light-dark(#C8913A,#C8913A);--blue:light-dark(#3E5A8C,#9DB4DD);
+--sand:light-dark(#E6D5BC,#2E251F);--card:light-dark(#FBF6EE,#261F1A);--line:light-dark(#DCCBB2,#3B3029)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:90px}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.65 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:600;line-height:1.12;text-wrap:balance;margin:0 0 .5em}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(28px,3.6vw,38px)}h3{font-size:21px}
+p{margin:0 0 1em;max-width:62ch}
+a{color:var(--blue)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
+.band{padding-block:clamp(36px,6vw,84px)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:600 20px Lora,serif;margin-right:auto}
+.logo svg{width:38px;height:38px}
+nav{display:flex;gap:4px;overflow-x:auto;width:100%;order:3;scrollbar-width:none;padding-bottom:2px}
+nav a{flex:none;text-decoration:none;color:var(--soft);padding:8px 12px;border-radius:999px;font-size:16px;min-height:40px;display:flex;align-items:center}
+nav a[aria-current]{background:var(--sand);color:var(--ink);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:999px;font:700 17px Nunito,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;background:var(--amberbg);color:#2A1E14}
+.btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+.btn.help{background:transparent;border-color:var(--blue);color:var(--blue);min-height:44px;padding:6px 16px;font-size:16px}
+.btn:focus-visible,nav a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.page{display:none}.page.on{display:block;animation:fade .6s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero .lead{font-size:21px;color:var(--soft)}
+.art{border-radius:28px;overflow:hidden;background:var(--sand);aspect-ratio:1/1}
+.art svg{display:block;width:100%;height:100%}
+.steam{animation:rise 6s ease-in-out infinite}
+@keyframes rise{0%,100%{opacity:.25;transform:translateY(4px)}50%{opacity:.7;transform:translateY(-4px)}}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+.card p:last-child{margin:0}
+.muted{color:var(--soft)}
+.small{font-size:15px}
+.note{background:var(--sand);border-radius:16px;padding:16px 20px;font-size:16px}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--sand);color:var(--soft);white-space:nowrap}
+.tag.verify{background:color-mix(in srgb,var(--amberbg) 30%,var(--bg));color:var(--ink)}
+.prose{max-width:720px}
+.prose h2{margin-top:1.4em}
+/* counter */
+.counter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.bowl{max-width:440px;margin:0 auto;width:100%}
+.bowl svg{width:100%;height:auto;display:block}
+.grams label{display:block;font-weight:700;margin-bottom:6px}
+.grow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grow input{width:9em;min-height:52px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 18px Nunito,sans-serif;padding:8px 14px}
+.grow span{font-weight:700;color:var(--soft)}
+.adds{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:8px;margin:18px 0}
+.adds button{min-height:64px;border-radius:18px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 17px Nunito,sans-serif;cursor:pointer;padding:10px}
+.adds button:active{transform:scale(.98)}
+.msg{font:600 24px/1.3 Lora,serif;min-height:2.6em;margin:0 0 12px}
+.tools{display:flex;flex-wrap:wrap;gap:10px}
+.tools button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);font:600 15px Nunito,sans-serif;padding:6px 16px;cursor:pointer}
+/* gallery */
+.scenes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.scene{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.scene .pic{aspect-ratio:4/3;display:grid;place-items:center}
+.scene .pic svg{width:58%;height:auto}
+.scene .t{padding:16px 18px 20px}
+.scene .t p{margin:0}
+.scene .say{font:600 20px/1.3 Lora,serif;margin-bottom:6px}
+/* support */
+table{border-collapse:collapse;width:100%;font-size:17px}
+th,td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:15px;color:var(--soft);font-weight:700}
+td.num{white-space:nowrap;font-weight:700}
+footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:15px;color:var(--soft)}
+footer p{max-width:80ch}
+.proto{font-size:13px;background:var(--blue);color:#fff;text-align:center;padding:6px 12px}
+@media(max-width:760px){.hero,.counter{grid-template-columns:minmax(0,1fr)}.art{max-width:460px}}
+@media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft);font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="proto">Draft. Not launched yet. Pictures are placeholders.</div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <pattern id="plaid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#D9D3CB"/>
+      <rect width="40" height="14" y="13" fill="#8E8780" opacity=".55"/>
+      <rect width="14" height="40" x="13" fill="#8E8780" opacity=".45"/>
+      <rect width="40" height="3" y="19" fill="#4A4542" opacity=".6"/>
+      <rect width="3" height="40" x="19" fill="#4A4542" opacity=".5"/>
+    </pattern>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9A56A"/><stop offset=".6" stop-color="#F4C98E"/><stop offset="1" stop-color="#F8DDB0"/>
+    </linearGradient>
+    <linearGradient id="wall" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#D8B48A"/><stop offset="1" stop-color="#B98B62"/>
+    </linearGradient>
+    <symbol id="head" viewBox="0 0 200 200">
+      <path d="M46 92 L38 18 Q40 10 48 16 L92 58 Z" fill="#8F8A86"/>
+      <path d="M154 92 L162 18 Q160 10 152 16 L108 58 Z" fill="#8F8A86"/>
+      <path d="M52 78 L47 30 L82 60 Z" fill="#EDE6E0"/>
+      <path d="M148 78 L153 30 L118 60 Z" fill="#EDE6E0"/>
+      <path d="M100 46 C62 46 40 72 37 102 L12 126 L38 130 L16 154 L54 150 C68 170 84 180 100 180 C116 180 132 170 146 150 L184 154 L162 130 L188 126 L163 102 C160 72 138 46 100 46Z" fill="#A9A4A0"/>
+      <path d="M100 94 C82 94 70 108 64 122 L34 140 L60 144 C72 166 86 178 100 178 C114 178 128 166 140 144 L166 140 L136 122 C130 108 118 94 100 94Z" fill="#F2EDE8"/>
+      <path d="M100 52 C92 66 92 84 100 100 C108 84 108 66 100 52Z" fill="#8F8A86" opacity=".6"/>
+      <ellipse cx="74" cy="110" rx="11" ry="9" fill="#D9A23A"/>
+      <ellipse cx="126" cy="110" rx="11" ry="9" fill="#D9A23A"/>
+      <circle cx="75" cy="111" r="5" fill="#2D241D"/><circle cx="125" cy="111" r="5" fill="#2D241D"/>
+      <circle cx="77" cy="108" r="1.8" fill="#fff"/><circle cx="127" cy="108" r="1.8" fill="#fff"/>
+      <path d="M61 104 Q74 97 86 103" stroke="#3E3834" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M114 103 Q126 97 139 104" stroke="#3E3834" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <path d="M90 140 Q100 133 110 140 Q106 148 100 149 Q94 148 90 140Z" fill="#2D241D"/>
+      <path d="M100 150 L100 156 M88 158 Q100 166 112 158" stroke="#3E3834" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <div class="wrap bar">
+    <a class="logo" href="#home"><svg aria-hidden="true"><use href="#head"/></svg>Feed your wolves</a>
+    <nav aria-label="Main">
+      <a href="#home">Home</a><a href="#why">Why we underfeed ourselves</a><a href="#counter">Wolf counter</a><a href="#normal">This is normal too</a><a href="#downloads">Downloads</a><a href="#about">About</a>
+    </nav>
+    <a class="btn help" href="#support">Need support now?</a>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="page" id="p-home">
+  <div class="wrap band hero">
+    <div>
+      <h1>You're probably not eating too much. More likely, too little.</h1>
+      <p class="lead">Many of us eat in small bites all day, hoping no one notices. A real meal can feel like too much to ask for. It isn't. You are allowed to feed yourself, and probably more than you think.</p>
+      <div class="btns"><a class="btn" href="#counter">Open the wolf counter</a><a class="btn ghost" href="#why">Read why</a></div>
+    </div>
+    <div class="art" role="img" aria-label="A gray she-wolf wrapped in a plaid blanket, calmly having noodles from a bowl by a warm sunset window.">
+      <svg viewBox="0 0 400 400" aria-hidden="true">
+        <rect width="400" height="400" fill="url(#wall)"/>
+        <rect x="228" y="30" width="150" height="190" rx="6" fill="url(#dusk)"/>
+        <path d="M228 168 q30 -20 60 -6 q30 -22 90 -4 V220 H228Z" fill="#C98A5C" opacity=".5"/>
+        <rect x="228" y="30" width="150" height="190" rx="6" fill="none" stroke="#7A5638" stroke-width="10"/>
+        <path d="M303 30 V220 M228 125 H378" stroke="#7A5638" stroke-width="7"/>
+        <rect x="24" y="60" width="62" height="78" rx="6" fill="#6C5444" opacity=".55"/>
+        <g transform="translate(55 99)" fill="#D9C2A5" opacity=".85"><ellipse cx="0" cy="8" rx="9" ry="8"/><circle cx="-10" cy="-6" r="4.5"/><circle cx="-3" cy="-11" r="4.5"/><circle cx="5" cy="-11" r="4.5"/><circle cx="11" cy="-5" r="4.5"/></g>
+        <path d="M60 360 C40 260 90 200 200 196 C310 200 360 260 340 360Z" fill="url(#plaid)"/>
+        <path d="M150 210 Q200 236 250 210 L246 270 Q200 286 154 270Z" fill="#2E2A28"/>
+        <use href="#head" x="105" y="54" width="190" height="190"/>
+        <path d="M60 360 C52 300 80 250 130 228 C110 270 104 320 112 360Z" fill="url(#plaid)" stroke="#7E7771" stroke-width="2" opacity=".95"/>
+        <path d="M340 360 C348 300 320 250 270 228 C290 270 296 320 288 360Z" fill="url(#plaid)" stroke="#7E7771" stroke-width="2" opacity=".95"/>
+        <rect y="330" width="400" height="70" fill="#8A5E3C"/>
+        <rect y="330" width="400" height="6" fill="#A87650"/>
+        <g class="steam" stroke="#FFF6EA" stroke-width="4" fill="none" stroke-linecap="round" opacity=".6">
+          <path d="M180 282 q-8 -14 0 -26 q8 -12 0 -24"/><path d="M212 286 q-8 -14 0 -26 q8 -12 0 -24"/>
+        </g>
+        <path d="M130 296 H270 Q266 352 200 356 Q134 352 130 296Z" fill="#EEE6DA"/>
+        <path d="M130 296 H270" stroke="#D6CBBB" stroke-width="6"/>
+        <path d="M144 310 q16 12 30 5 q14 -9 28 3 q14 11 30 0 q12 -8 24 -1" stroke="#3E5A8C" stroke-width="3" fill="none"/><path d="M160 336 q12 9 24 3 q12 -7 24 2 q12 8 24 0 q6 -4 12 -1" stroke="#3E5A8C" stroke-width="3" fill="none"/>
+        <circle cx="168" cy="326" r="3.5" fill="#3E5A8C"/><circle cx="202" cy="328" r="3.5" fill="#3E5A8C"/><circle cx="236" cy="326" r="3.5" fill="#3E5A8C"/>
+        <path d="M228 230 L172 292" stroke="#B88A55" stroke-width="5" stroke-linecap="round"/>
+        <path d="M238 236 L180 294" stroke="#B88A55" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="236" cy="236" rx="18" ry="12" fill="#A9A4A0"/>
+        <rect x="300" y="290" width="54" height="58" rx="8" fill="#EDE5D9"/>
+        <g transform="translate(327 322)" fill="#3E5A8C"><ellipse cx="0" cy="5" rx="7" ry="6"/><circle cx="-8" cy="-5" r="3.2"/><circle cx="-2.6" cy="-9" r="3.2"/><circle cx="3" cy="-9" r="3.2"/><circle cx="8" cy="-4.5" r="3.2"/></g>
+      </svg>
+    </div>
+  </div>
+  <div class="band" style="background:var(--sand)">
+    <div class="wrap cols">
+      <div><h3>Feeding yourself is allowed</h3><p>Not earned, not a reward. Just something you get to do, every day, as many times as you need.</p></div>
+      <div><h3>Hunger makes sense</h3><p>If you feed yourself little during the day, strong hunger in the evening is your body asking for what it missed. You're not in trouble.</p></div>
+      <div><h3>Any way counts</h3><p>On the couch, with your phone, from a container, late at night. A meal is a meal.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="page" id="p-why">
+  <div class="wrap band prose">
+    <h1>Why we feed ourselves too little</h1>
+    <p class="lead muted" style="font-size:21px">It may sound strange. But it's one of the most common patterns, and it makes a lot of sense once you see it.</p>
+    <h2>Shame changes how we feel and feed ourselves</h2>
+    <p>When food feels shameful, sitting down to a full meal can feel impossible. So we grab a little here and there, quickly, often alone. It doesn't feel like real feeding. Many people eat in secret because of shame. There's no need to hide. You are not in trouble. You are allowed to feed your wolves.</p>
+    <h2>Small bites add up to "not enough"</h2>
+    <p>A handful of something, a bite on the way out, half of a snack. These bits and pieces can feel like a lot, because of how they feel emotionally, or if you're counting calories. But your wolves probably don't see it as a normal feeding.</p>
+    <h2>Then the evening comes</h2>
+    <p>After a day of not enough, your body gets very hungry, and you feel very ashamed of it. Having a lot in the evening is allowed. It's hunger doing its job. Work with your wolves here, not against them.</p>
+    <h2>What helps: at least, not at most</h2>
+    <p>Here we only ever talk about a minimum. Where you are now is a gentle place to start. Anything more is welcome too.</p>
+    <div class="btns"><a class="btn" href="#counter">Try the wolf counter</a><a class="btn ghost" href="#normal">This is normal too</a></div>
+  </div>
+</section>
+
+<!-- COUNTER -->
+<section class="page" id="p-counter">
+  <div class="wrap band">
+    <h1>Have I fed my wolves today?</h1>
+    <p class="muted">Add what you've had, in grams. A rough guess is fine, no scale needed. The bowl just fills, and the total stays hidden.</p>
+    <div class="counter">
+      <div class="bowl" role="img" id="bowlLabel" aria-label="The wolves' bowl">
+        <svg viewBox="0 0 400 300" aria-hidden="true">
+          <defs>
+            <clipPath id="inside"><path d="M40 120 H360 Q352 268 200 276 Q48 268 40 120Z"/></clipPath>
+            <linearGradient id="soup" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E8B868"/><stop offset="1" stop-color="#C8913A"/></linearGradient>
+          </defs>
+          <ellipse cx="200" cy="284" rx="140" ry="12" fill="#000" opacity=".12"/>
+          <path d="M40 120 H360 Q352 268 200 276 Q48 268 40 120Z" fill="#EEE6DA"/>
+          <g clip-path="url(#inside)"><rect id="fill" x="30" y="276" width="340" height="160" fill="url(#soup)" style="transition:y 1.2s ease"/></g>
+          <path d="M40 120 H360 Q352 268 200 276 Q48 268 40 120Z" fill="none" stroke="#D6CBBB" stroke-width="4"/>
+          <ellipse cx="200" cy="120" rx="160" ry="10" fill="none" stroke="#D6CBBB" stroke-width="6"/>
+          <g fill="none" stroke="#3E5A8C" stroke-width="4" opacity=".85"><path d="M62 176 q30 22 60 8 q30 -16 60 4 q30 18 60 0 q30 -16 64 4"/><path d="M98 236 q26 18 52 6 q26 -14 52 4 q26 16 52 0 q20 -10 40 0"/></g>
+          <g fill="#3E5A8C" opacity=".85"><circle cx="124" cy="210" r="5"/><circle cx="200" cy="214" r="5"/><circle cx="276" cy="210" r="5"/><circle cx="160" cy="156" r="3.5"/><circle cx="240" cy="156" r="3.5"/></g>
+          <g id="wolves" opacity="0" style="transition:opacity 1.5s ease">
+            <use href="#head" x="96" y="24" width="96" height="96"/><use href="#head" x="208" y="24" width="96" height="96"/>
+          </g>
+        </svg>
+      </div>
+      <div>
+        <p class="msg" id="msg" aria-live="polite">Your wolves are waiting for something. Anything counts.</p>
+        <form class="grams" id="gform"><label for="g">Add to the bowl</label><div class="grow"><input id="g" type="number" inputmode="numeric" min="1" max="5000" placeholder="a rough guess" autocomplete="off"><span>g</span><button class="btn" type="submit">Add</button></div></form>
+        <div class="adds" id="adds"></div>
+        <div class="tools"><button id="undo">Undo last</button><button id="clear">Clear today</button></div>
+        <p class="small muted" style="margin-top:20px">If counting starts to feel stressful, it's okay to stop. Feeding yourself is what matters, not the counter.</p>
+      </div>
+    </div>
+  </div>
+  <div class="band" style="background:var(--sand)">
+    <div class="wrap cols">
+      <div><h3>Stays on your phone</h3><p>You can add it to your home screen like an app. It works offline. Nothing is sent anywhere, and there's no account.</p></div>
+      <div><h3>Only today</h3><p>The bowl empties on its own each morning. There is no history, no streaks and no charts.</p></div>
+      <div><h3>A gentle helper</h3><p>It's a temporary hint, not a rule. If you're working with a specialist, ask them if it suits you.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- NORMAL TOO -->
+<section class="page" id="p-normal">
+  <div class="wrap band">
+    <h1>This is normal too</h1>
+    <p class="muted">The wolf feeds herself at home, the way that's comfortable for her. Nothing happens. No one minds.</p>
+    <div class="scenes" id="scenes"></div>
+    <p class="note" style="margin-top:28px">Placeholders. Each card becomes a short calm clip and a still from the "This is normal too" series.</p>
+  </div>
+</section>
+
+<!-- DOWNLOADS -->
+<section class="page" id="p-downloads">
+  <div class="wrap band">
+    <h1>Downloads</h1>
+    <p class="muted">Small things to keep nearby. Free to print and share.</p>
+    <div class="cols">
+      <div class="card"><svg viewBox="0 0 200 200" width="64" height="64" aria-hidden="true"><use href="#head"/></svg><h3>Wolf counter for Android</h3><p>The counter as an app, with a small home-screen widget showing the bowl. Works offline, keeps everything on your phone.</p><p><a class="btn" href="https://github.com/feedyourwolves/feed-your-wolves/releases/latest/download/feed-your-wolves.apk" rel="noopener">Download for Android</a></p><p class="small muted">On iPhone: open this site in Safari, tap Share, then "Add to Home Screen".</p><p><span class="tag verify">Link to be added</span></p></div>
+      <div class="card"><svg viewBox="0 0 200 200" width="64" height="64" aria-hidden="true"><use href="#head"/></svg><h3>Wolf cards</h3><p>Pocket cards with one calm sentence each, like "Evening food is food."</p><p><span class="tag">Coming soon</span></p></div>
+      <div class="card"><svg viewBox="0 0 200 200" width="64" height="64" aria-hidden="true"><use href="#head"/></svg><h3>What to say to a doctor</h3><p>A one-page note to help start the conversation, if words are hard to find.</p><p><span class="tag">Coming soon</span></p></div>
+      <div class="card"><svg viewBox="0 0 200 200" width="64" height="64" aria-hidden="true"><use href="#head"/></svg><h3>Phone wallpapers</h3><p>The wolf in her blanket, for your lock screen. A quiet reminder that you're allowed to feed yourself.</p><p><span class="tag">Coming soon</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SUPPORT -->
+<section class="page" id="p-support">
+  <div class="wrap band">
+    <h1>You don't have to carry this alone</h1>
+    <p>If you are in danger right now, call your local emergency number. If things feel heavy, these people are there to listen.</p>
+    <p class="note"><b>Draft.</b> Every number below is marked <span class="tag verify">To verify</span> and will be checked on each organisation's official website before launch.</p>
+    <table class="stack">
+      <thead><tr><th>Country</th><th>Who</th><th>Contact</th><th>Status</th></tr></thead>
+      <tbody id="lines"></tbody>
+    </table>
+    <h2 style="margin-top:48px">Finding a specialist</h2>
+    <p>A family doctor can be a good first step. You can also ask your local eating disorder organisation above for help finding someone who understands.</p>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="page" id="p-about">
+  <div class="wrap band prose">
+    <h1>About Feed your wolves</h1>
+    <p>This is a small, quiet place for people who feel shame around food. Our message is simple: you are allowed to feed yourself, and you probably need more than you think.</p>
+    <h2>Not a replacement for treatment</h2>
+    <p>Feed your wolves is a peer support resource, not medical treatment. Eating disorders are serious and treatable, and recovery is possible. If you are being treated, your care team's advice comes first.</p>
+    <h2>Your data stays with you</h2>
+    <p>No accounts, no tracking, no ads. The wolf counter keeps everything in your own browser, and one tap clears it.</p>
+    <h2>Who reviewed this</h2>
+    <p>The texts on this site were reviewed by a psychologist.</p>
+    <h2>What you won't find here</h2>
+    <p>Calorie or body measurements, weighing, before and after stories, menus with numbers, or open comments.</p>
+    <h2 id="feedback">Something not working?</h2>
+    <p>If a page breaks, the app won't install, or something here feels off, you can write to us. A short note is plenty. Please leave out any health details; we don't need them to fix things.</p>
+    <p><a class="btn ghost" href="mailto:fyw5146@gmail.com?subject=Feed%20your%20wolves%3A%20something%20isn%27t%20working">Write to us</a> <span class="small muted">fyw5146@gmail.com</span></p>
+    <p>Or, if you have a GitHub account: <a href="https://github.com/feedyourwolves/feed-your-wolves/issues/new" rel="noopener">Report a problem on GitHub</a>. Reports there are public, so please don't share anything personal or about your health.</p>
+    <h2>Feed my wolf</h2>
+    <p>Everything here is free, and it stays free. If this place helped you and you'd like to, you can feed my wolf. It helps with small costs like publishing. Only if it feels right.</p>
+    <p><a class="btn ghost" href="https://app.lava.top/feedyourwolves" rel="noopener">Feed my wolf (donate)</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Feed your wolves is a peer support resource, not medical treatment. Eating disorders are serious and treatable, and recovery is possible. If you are being treated, your care team's advice comes first. If you are in danger right now, call your local emergency number. <a href="#support">Get support</a></p>
+    <p class="small"><a href="#feedback">Something not working?</a> · <a href="https://app.lava.top/feedyourwolves" rel="noopener">Feed my wolf (donate)</a>, if this helped you.</p>
+  </div>
+</footer>
+
+<script>
+{
+const pages=['home','why','counter','normal','downloads','support','about'];
+const show=()=>{
+  const h=location.hash.slice(1);const id=h==='feedback'?'about':pages.includes(h)?h:'home';
+  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
+  document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')==='#'+id));
+  const t=h==='feedback'&&document.getElementById('feedback');if(t)t.scrollIntoView();else window.scrollTo(0,0);
+};
+addEventListener('hashchange',show);show();
+
+/* counter: placeholder minimum, no numbers shown */
+const quick=[50,100,200,300];
+const FULL=1500;/* PLACEHOLDER minimum, needs specialist approval; never shown */let log=[];
+try{const s=JSON.parse(localStorage.getItem('fyw2')||'null');if(s&&s.d===new Date().toDateString())log=s.l}catch(e){}
+const adds=document.getElementById('adds'),fill=document.getElementById('fill'),msg=document.getElementById('msg'),wolves=document.getElementById('wolves'),label=document.getElementById('bowlLabel');
+adds.innerHTML=quick.map(g=>`<button type="button" data-g="${g}">+${g} g</button>`).join('');
+const render=()=>{
+  const sum=log.reduce((a,g)=>a+(+g||0),0),f=Math.min(sum/FULL,1);
+  fill.setAttribute('y',String(276-f*150));
+  wolves.style.opacity=f>=1?1:0;
+  let t,a;
+  if(f>=1){t="Your wolves are fed. Anything more is welcome too.";a="The bowl is full and the wolves are resting."}
+  else if(sum===0){t="Your wolves are waiting for something. Anything counts.";a="The bowl is empty for now."}
+  else if(f<.5){t="That counts. Your wolves noticed.";a="The bowl has a little in it."}
+  else{t="The bowl is filling up.";a="The bowl is more than half full."}
+  msg.textContent=t;label.setAttribute('aria-label',a);
+  try{localStorage.setItem('fyw2',JSON.stringify({d:new Date().toDateString(),l:log}))}catch(e){}
+};
+adds.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;log.push(+b.dataset.g);render()});
+document.getElementById('gform').addEventListener('submit',e=>{e.preventDefault();const inp=document.getElementById('g');const v=Math.round(+inp.value);if(v>0&&v<=5000){log.push(v);inp.value='';render()}});
+document.getElementById('undo').addEventListener('click',()=>{log.pop();render()});
+document.getElementById('clear').addEventListener('click',()=>{log=[];render()});
+render();
+
+/* scenes */
+const tints=['#E6D5BC','#D8E0EC','#EBD9C4','#DCE3D6','#E9D6CF'];
+const scenes=[
+ ['Noodles in a blanket, reading her phone','A meal with your phone is still a meal.'],
+ ['A bowl on the couch, a show on','A show and a bowl. That\'s a meal.'],
+ ['Breakfast in bed, slow morning','Breakfast in bed counts.'],
+ ['Dark outside, she gets something more','Hungry again in the evening? Evening food is food.'],
+ ['A slice of pizza, in her hands','Hands work fine.'],
+ ['A cookie on the way out of the kitchen','No reason needed.'],
+ ['She serves herself a second helping','Seconds are allowed.'],
+ ['A bowl of cereal at dinnertime','Cereal for dinner is dinner.'],
+ ['Takeout, straight from the container','Takeout is a real meal.']];
+document.getElementById('scenes').innerHTML=scenes.map((s,i)=>`<article class="scene"><div class="pic" style="background:${tints[i%tints.length]}"><svg viewBox="0 0 200 200" role="img" aria-label="Placeholder: the wolf, calm"><use href="#head"/></svg></div><div class="t"><p class="say">${s[1]}</p><p class="small muted">${s[0]}</p></div></article>`).join('');
+
+/* hotlines: all TO VERIFY */
+const lines=[
+ ['United States','NEDA (directs to Crisis Text Line)','Text 741741 · call 988'],
+ ['United States','ANAD','1-888-375-7767'],
+ ['United Kingdom','Beat','0808 801 0677'],
+ ['Ireland','Bodywhys','01 210 7906'],
+ ['Canada','NEDIC','1-866-633-4220'],
+ ['Australia','Butterfly Foundation','1800 33 4673'],
+ ['New Zealand','EDANZ','0800 2 33269'],
+ ['Other countries','Find A Helpline','findahelpline.com']];
+document.getElementById('lines').innerHTML=lines.map(l=>`<tr><td data-l="Country">${l[0]}</td><td data-l="Who">${l[1]}</td><td class="num" data-l="Contact">${l[2]}</td><td data-l="Status"><span class="tag verify">To verify</span></td></tr>`).join('');
+}
+</script>
+<script>if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}</script>
+</body>
+</html>
