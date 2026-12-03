@@ -15,8 +15,8 @@ h1,h2{font-family:Lora,Georgia,serif;line-height:1.15;margin:0 0 .4em}h1{font-si
 p{margin:0 0 .8em}.muted{color:var(--soft)}.small{font-size:15px}
 .note{background:var(--sand);border-radius:14px;padding:14px 18px;font-size:15px}
 .note ul{margin:.3em 0 0;padding-left:1.2em}
-.row{display:grid;grid-template-columns:140px minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
-.thumb{width:140px;aspect-ratio:4/3;border-radius:10px;background:var(--sand) center/cover no-repeat;display:grid;place-items:center;font-size:13px;color:var(--soft);text-align:center;cursor:pointer;border:2px dashed var(--line)}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.thumb{width:110px;aspect-ratio:2/3;border-radius:10px;background:var(--sand) center/cover no-repeat;display:grid;place-items:center;font-size:13px;color:var(--soft);text-align:center;cursor:pointer;border:2px dashed var(--line)}
 .thumb.has{border:0}
 label{display:block;font-size:13px;font-weight:700;color:var(--soft);margin-top:4px}
 input[type=text]{width:100%;font:16px Nunito,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
@@ -26,7 +26,7 @@ button.main{background:var(--amber);border-color:var(--amber);color:#2A1E14;min-
 button:focus-visible,.thumb:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .bar{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0}
 #status{font-weight:700;color:var(--blue);min-height:1.5em}
-@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.thumb{width:100%}.side{flex-direction:row;flex-wrap:wrap}}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr)}.thumb{width:min(100%,220px)}.side{flex-direction:row;flex-wrap:wrap}}
 </style>
 </head>
 <body>
@@ -36,7 +36,7 @@ button:focus-visible,.thumb:focus-visible{outline:3px solid var(--blue);outline-
 
 <div class="note"><b>Как добавить картинки</b>
 <ol style="margin:.3em 0 0;padding-left:1.2em">
-<li>Нажми на серый квадрат у сцены (или «Новая сцена») и выбери картинку. Её размер уменьшится сам.</li>
+<li>Нажми на серый квадрат у сцены (или «Новая сцена») и выбери картинку. Формат 2:3, вертикальный. Размер уменьшится сам.</li>
 <li>Проверь фразу и короткое описание того, что на картинке (его прочитают незрячим людям).</li>
 <li>Нажми «Скачать архив для GitHub» и распакуй его. Внутри будет папка <b>scenes</b>.</li>
 <li>В репозитории: Add file → Upload files, перетащи туда <b>саму папку scenes</b> и нажми Commit changes. Через минуту-две картинки появятся на сайте.</li>
