@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Feed your wolves</title>
-<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#F6EFE4">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
@@ -93,14 +92,12 @@ th{font-size:15px;color:var(--soft);font-weight:700}
 td.num{white-space:nowrap;font-weight:700}
 footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:15px;color:var(--soft)}
 footer p{max-width:80ch}
-.proto{font-size:13px;background:var(--blue);color:#fff;text-align:center;padding:6px 12px}
 @media(max-width:760px){.hero,.counter{grid-template-columns:minmax(0,1fr)}.art{max-width:460px}}
 @media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft);font-size:14px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="proto">Draft. Not launched yet. Pictures are placeholders.</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -141,7 +138,7 @@ footer p{max-width:80ch}
   <div class="wrap bar">
     <a class="logo" href="#home"><svg aria-hidden="true"><use href="#head"/></svg>Feed your wolves</a>
     <nav aria-label="Main">
-      <a href="#home">Home</a><a href="#why">Why we underfeed ourselves</a><a href="#counter">Wolf counter</a><a href="#normal">This is normal too</a><a href="#downloads">Downloads</a><a href="#about">About</a>
+      <a href="#home">Home</a><a href="#why">Why we underfeed ourselves</a><a href="#counter">Wolf counter</a><a href="#normal">This is normal too</a><a href="#about">About</a>
     </nav>
     <a class="btn help" href="#support">Need support now?</a>
   </div>
@@ -252,6 +249,12 @@ footer p{max-width:80ch}
       <div><h3>Only today</h3><p>The bowl empties on its own each morning. There is no history, no streaks and no charts.</p></div>
       <div><h3>A gentle helper</h3><p>It's a temporary hint, not a rule. If you're working with a specialist, ask them if it suits you.</p></div>
     </div>
+    <div class="wrap" style="margin-top:28px">
+      <h3>Wolf counter for Android</h3>
+      <p>The counter as an app, with a small home-screen widget showing the bowl. Works offline, keeps everything on your phone.</p>
+      <p><a class="btn" href="https://github.com/feedyourwolves/feed-your-wolves/releases/latest/download/feed-your-wolves.apk" rel="noopener">Download for Android</a></p>
+      <p class="small muted">On iPhone: open this site in Safari, tap Share, then "Add to Home Screen".</p>
+    </div>
   </div>
 </section>
 
@@ -259,23 +262,10 @@ footer p{max-width:80ch}
 <section class="page" id="p-normal">
   <div class="wrap band">
     <h1>This is normal too</h1>
-    <p class="muted">The wolf feeds herself at home, the way that's comfortable for her. Nothing happens. No one minds.</p>
+    <p class="muted">The wolf feeds herself the way that's comfortable for her. Nothing happens. No one minds.</p>
+    <p><a href="https://www.tiktok.com/@_feedyourwolves_" target="_blank" rel="noopener">More on TikTok</a></p>
     <div class="scenes" id="scenes"></div>
     <p class="note" id="scenesNote" style="margin-top:28px">Placeholders. Each card becomes a short calm clip and a still from the "This is normal too" series.</p>
-  </div>
-</section>
-
-<!-- DOWNLOADS -->
-<section class="page" id="p-downloads">
-  <div class="wrap band">
-    <h1>Downloads</h1>
-    <p class="muted">Small things to keep nearby. Free to print and share.</p>
-    <div class="cols">
-      <div class="card"><svg viewBox="0 0 200 200" width="64" height="64" aria-hidden="true"><use href="#head"/></svg><h3>Wolf counter for Android</h3><p>The counter as an app, with a small home-screen widget showing the bowl. Works offline, keeps everything on your phone.</p><p><a class="btn" href="https://github.com/feedyourwolves/feed-your-wolves/releases/latest/download/feed-your-wolves.apk" rel="noopener">Download for Android</a></p><p class="small muted">On iPhone: open this site in Safari, tap Share, then "Add to Home Screen".</p><p><span class="tag verify">Link to be added</span></p></div>
-      <div class="card"><svg viewBox="0 0 200 200" width="64" height="64" aria-hidden="true"><use href="#head"/></svg><h3>Wolf cards</h3><p>Pocket cards with one calm sentence each, like "Evening food is food."</p><p><span class="tag">Coming soon</span></p></div>
-      <div class="card"><svg viewBox="0 0 200 200" width="64" height="64" aria-hidden="true"><use href="#head"/></svg><h3>What to say to a doctor</h3><p>A one-page note to help start the conversation, if words are hard to find.</p><p><span class="tag">Coming soon</span></p></div>
-      <div class="card"><svg viewBox="0 0 200 200" width="64" height="64" aria-hidden="true"><use href="#head"/></svg><h3>Phone wallpapers</h3><p>The wolf in her blanket, for your lock screen. A quiet reminder that you're allowed to feed yourself.</p><p><span class="tag">Coming soon</span></p></div>
-    </div>
   </div>
 </section>
 
@@ -326,7 +316,7 @@ footer p{max-width:80ch}
 
 <script>
 {
-const pages=['home','why','counter','normal','downloads','support','about'];
+const pages=['home','why','counter','normal','support','about'];
 const show=()=>{
   const h=location.hash.slice(1);const id=h==='feedback'?'about':pages.includes(h)?h:'home';
   document.querySelectorAll('.page').forEach(p=>p.classList.toggle('on',p.id==='p-'+id));
