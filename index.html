@@ -33,6 +33,8 @@ a{color:var(--blue)}
 .wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,16px)}
 .band{padding-block:clamp(36px,6vw,84px)}
 header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.hlinks{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.btn.small{min-height:44px;padding:6px 16px;font-size:16px}
 .bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font:600 20px Lora,serif;margin-right:auto}
 .logo svg{width:38px;height:38px}
@@ -43,6 +45,7 @@ nav a[aria-current]{background:var(--sand);color:var(--ink);font-weight:700}
 .btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
 .btn.help{background:transparent;border-color:var(--blue);color:var(--blue);min-height:44px;padding:6px 16px;font-size:16px}
 .btn:focus-visible,nav a:focus-visible,button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.btn.big{min-height:60px;padding:14px 32px;font-size:20px}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
 .page{display:none}.page.on{display:block;animation:fade .6s ease}
 @keyframes fade{from{opacity:0}to{opacity:1}}
@@ -94,6 +97,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 48px;font-size:15px;color
 footer p{max-width:80ch}
 @media(max-width:760px){.hero,.counter{grid-template-columns:minmax(0,1fr)}.art{max-width:460px}}
 @media(max-width:600px){table{font-size:15px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6.5em;margin-inline-start:-7em;color:var(--soft);font-size:14px}}
+@media(max-width:600px){header{position:static}.hlinks{gap:6px}.btn.small,.btn.help{min-height:40px;padding:4px 12px;font-size:15px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -140,7 +144,12 @@ footer p{max-width:80ch}
     <nav aria-label="Main">
       <a href="#home">Home</a><a href="#why">Why we underfeed ourselves</a><a href="#counter">Wolf counter</a><a href="#normal">This is normal too</a><a href="#about">About</a>
     </nav>
-    <a class="btn help" href="#support">Need support now?</a>
+    <div class="hlinks">
+      <a class="btn ghost small" href="https://github.com/feedyourwolves/feed-your-wolves/releases/latest/download/feed-your-wolves.apk" rel="noopener">Android app</a>
+      <a class="btn ghost small" href="https://www.tiktok.com/@_feedyourwolves_" target="_blank" rel="noopener">TikTok</a>
+      <a class="btn ghost small" href="https://app.lava.top/feedyourwolves" rel="noopener">Feed my wolf (donate)</a>
+      <a class="btn help" href="#support">Need support now?</a>
+    </div>
   </div>
 </header>
 
@@ -215,6 +224,8 @@ footer p{max-width:80ch}
   <div class="wrap band">
     <h1>Have I fed my wolves today?</h1>
     <p class="muted">Add what you've had, in grams. A rough guess is fine, no scale needed. The bowl just fills, and the total stays hidden.</p>
+    <div class="btns" style="margin-bottom:8px"><a class="btn big" href="https://github.com/feedyourwolves/feed-your-wolves/releases/latest/download/feed-your-wolves.apk" rel="noopener">Download the app for Android</a></div>
+    <p class="small muted">The app has a small home-screen widget with the bowl, works offline and keeps everything on your phone. On iPhone: open this site in Safari, tap Share, then "Add to Home Screen".</p>
     <div class="counter">
       <div class="bowl" role="img" id="bowlLabel" aria-label="The wolves' bowl">
         <svg viewBox="0 0 400 300" aria-hidden="true">
@@ -249,12 +260,6 @@ footer p{max-width:80ch}
       <div><h3>Only today</h3><p>The bowl empties on its own each morning. There is no history, no streaks and no charts.</p></div>
       <div><h3>A gentle helper</h3><p>It's a temporary hint, not a rule. If you're working with a specialist, ask them if it suits you.</p></div>
     </div>
-    <div class="wrap" style="margin-top:28px">
-      <h3>Wolf counter for Android</h3>
-      <p>The counter as an app, with a small home-screen widget showing the bowl. Works offline, keeps everything on your phone.</p>
-      <p><a class="btn" href="https://github.com/feedyourwolves/feed-your-wolves/releases/latest/download/feed-your-wolves.apk" rel="noopener">Download for Android</a></p>
-      <p class="small muted">On iPhone: open this site in Safari, tap Share, then "Add to Home Screen".</p>
-    </div>
   </div>
 </section>
 
@@ -263,7 +268,7 @@ footer p{max-width:80ch}
   <div class="wrap band">
     <h1>This is normal too</h1>
     <p class="muted">The wolf feeds herself the way that's comfortable for her. Nothing happens. No one minds.</p>
-    <p><a href="https://www.tiktok.com/@_feedyourwolves_" target="_blank" rel="noopener">More on TikTok</a></p>
+    <div class="btns" style="margin-bottom:24px"><a class="btn big" href="https://www.tiktok.com/@_feedyourwolves_" target="_blank" rel="noopener">More on TikTok</a></div>
     <div class="scenes" id="scenes"></div>
     <p class="note" id="scenesNote" style="margin-top:28px">Placeholders. Each card becomes a short calm clip and a still from the "This is normal too" series.</p>
   </div>
@@ -288,6 +293,9 @@ footer p{max-width:80ch}
   <div class="wrap band prose">
     <h1>About Feed your wolves</h1>
     <p>This is a small, quiet place for people who feel shame around food. Our message is simple: you are allowed to feed yourself, and you probably need more than you think.</p>
+    <h2>Feed my wolf</h2>
+    <p>Everything here is free, and it stays free. If this place helped you and you'd like to, you can feed my wolf. It helps with small costs like publishing. Only if it feels right.</p>
+    <p><a class="btn ghost big" href="https://app.lava.top/feedyourwolves" rel="noopener">Feed my wolf (donate)</a></p>
     <h2>Not a replacement for treatment</h2>
     <p>Feed your wolves is a peer support resource, not medical treatment. Eating disorders are serious and treatable, and recovery is possible. If you are being treated, your care team's advice comes first.</p>
     <h2>Your data stays with you</h2>
@@ -300,9 +308,6 @@ footer p{max-width:80ch}
     <p>If a page breaks, the app won't install, or something here feels off, you can write to us. A short note is plenty. Please leave out any health details; we don't need them to fix things.</p>
     <p><a class="btn ghost" href="mailto:fyw5146@gmail.com?subject=Feed%20your%20wolves%3A%20something%20isn%27t%20working">Write to us</a> <span class="small muted">fyw5146@gmail.com</span></p>
     <p>Or, if you have a GitHub account: <a href="https://github.com/feedyourwolves/feed-your-wolves/issues/new" rel="noopener">Report a problem on GitHub</a>. Reports there are public, so please don't share anything personal or about your health.</p>
-    <h2>Feed my wolf</h2>
-    <p>Everything here is free, and it stays free. If this place helped you and you'd like to, you can feed my wolf. It helps with small costs like publishing. Only if it feels right.</p>
-    <p><a class="btn ghost" href="https://app.lava.top/feedyourwolves" rel="noopener">Feed my wolf (donate)</a></p>
   </div>
 </section>
 </main>
